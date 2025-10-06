@@ -1,0 +1,352 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Dashboard - K-AI Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block nav_selected %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4 2xl:gap-7.5">
+    <!-- Card: Total Pageviews -->
+    <div class="rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+        <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Pageviews</span>
+        <div class="mt-3 flex items-end justify-between">
+            <h4 class="text-3xl font-bold text-gray-900 dark:text-white">
+                55.9K
+            </h4>
+            <span class="text-sm font-medium text-success-600 dark:text-success-500">+4%</span>
+        </div>
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Vs last month</p>
+    </div>
+
+    <!-- Card: Bounce Rate -->
+    <div class="rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+        <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Bounce Rate</span>
+        <div class="mt-3 flex items-end justify-between">
+            <h4 class="text-3xl font-bold text-gray-900 dark:text-white">
+                54%
+            </h4>
+            <span class="text-sm font-medium text-error-600 dark:text-error-500">-1.59%</span>
+        </div>
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Vs last month</p>
+    </div>
+
+    <!-- Card: Visit Duration -->
+    <div class="rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+        <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Visit Duration</span>
+        <div class="mt-3 flex items-end justify-between">
+            <h4 class="text-3xl font-bold text-gray-900 dark:text-white">
+                2m 56s
+            </h4>
+            <span class="text-sm font-medium text-success-600 dark:text-success-500">+7%</span>
+        </div>
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Vs last month</p>
+    </div>
+
+    <!-- Card: Total FAQ -->
+    <div class="rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+        <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Totale FAQ</span>
+        <div class="mt-3 flex items-end justify-between">
+            <h4 class="text-3xl font-bold text-gray-900 dark:text-white">
+                42
+            </h4>
+            <span class="text-sm font-medium text-success-600 dark:text-success-500">+11%</span>
+        </div>
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Vs last month</p>
+    </div>
+</div>
+
+<!-- Time Period Filters -->
+<div class="mt-6 flex flex-wrap items-center gap-3">
+    <button class="rounded-lg border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">
+        12 months
+    </button>
+    <button class="rounded-lg border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">
+        30 days
+    </button>
+    <button class="rounded-lg border border-brand-500 bg-brand-500 px-5 py-2 text-sm font-medium text-white hover:bg-brand-600">
+        7 days
+    </button>
+    <button class="rounded-lg border border-gray-200 bg-white px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">
+        24 hours
+    </button>
+</div>
+
+<!-- Charts Section -->
+<div class="mt-6 grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-3 2xl:gap-7.5">
+    <!-- Chart: Conversations Trend -->
+    <div class="xl:col-span-2">
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+            <h4 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
+                Andamento Conversazioni
+            </h4>
+            <div id="chartOne" class="-ml-5"></div>
+        </div>
+    </div>
+
+    <!-- Chart: Outcomes Distribution -->
+    <div>
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+            <h4 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
+                Distribuzione Esiti
+            </h4>
+            <div id="chartTwo" class="mx-auto flex justify-center"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Second Row Charts -->
+<div class="mt-6 grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-2 2xl:gap-7.5">
+    <!-- Chart: Conversion Funnel -->
+    <div>
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+            <div class="mb-4">
+                <h4 class="text-xl font-semibold text-gray-900 dark:text-white">
+                    Funnel di Conversione
+                </h4>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Percorso clienti nel sistema</p>
+            </div>
+            <div id="chartThree"></div>
+        </div>
+    </div>
+
+    <!-- Chart: Performance Metrics -->
+    <div>
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+            <div class="mb-4 flex items-center justify-between">
+                <h4 class="text-xl font-semibold text-gray-900 dark:text-white">
+                    Metriche Prestazioni
+                </h4>
+                <div class="flex items-center gap-2" x-data="{ activeTab: 'week' }">
+                    <button @click="activeTab = 'day'" :class="activeTab === 'day' ? 'bg-gray-100 dark:bg-gray-800' : ''" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">
+                        Day
+                    </button>
+                    <button @click="activeTab = 'week'" :class="activeTab === 'week' ? 'bg-gray-100 dark:bg-gray-800' : ''" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">
+                        Week
+                    </button>
+                    <button @click="activeTab = 'month'" :class="activeTab === 'month' ? 'bg-gray-100 dark:bg-gray-800' : ''" class="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">
+                        Month
+                    </button>
+                </div>
+            </div>
+            <div id="chartFour"></div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/apexcharts.min.js') }}"></script>
+<script>
+// Chart One - Conversations Trend (Area Chart)
+const chartOneOptions = {
+    series: [{
+        name: 'Conversazioni',
+        data: [23, 11, 22, 27, 13, 22, 37, 21, 44, 22, 30, 45]
+    }],
+    chart: {
+        height: 350,
+        type: 'area',
+        toolbar: { show: false },
+        fontFamily: 'Outfit, sans-serif'
+    },
+    colors: ['#3B82F6'],
+    dataLabels: { enabled: false },
+    stroke: {
+        curve: 'smooth',
+        width: 2
+    },
+    fill: {
+        type: 'gradient',
+        gradient: {
+            shadeIntensity: 1,
+            opacityFrom: 0.4,
+            opacityTo: 0.1
+        }
+    },
+    grid: {
+        borderColor: '#E5E7EB',
+        strokeDashArray: 4
+    },
+    xaxis: {
+        categories: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+        axisBorder: { show: false },
+        axisTicks: { show: false }
+    },
+    yaxis: {
+        labels: {
+            style: {
+                colors: '#9CA3AF'
+            }
+        }
+    },
+    theme: {
+        mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+    }
+};
+
+const chartOne = new ApexCharts(document.querySelector("#chartOne"), chartOneOptions);
+chartOne.render();
+
+// Chart Two - Outcomes Distribution (Donut Chart)
+const chartTwoOptions = {
+    series: [65, 20, 15],
+    chart: {
+        type: 'donut',
+        height: 300,
+        fontFamily: 'Outfit, sans-serif'
+    },
+    colors: ['#10B981', '#F59E0B', '#EF4444'],
+    labels: ['Successo', 'Appuntamento', 'Fallito'],
+    legend: {
+        position: 'bottom',
+        horizontalAlign: 'center',
+        fontSize: '14px'
+    },
+    plotOptions: {
+        pie: {
+            donut: {
+                size: '65%',
+                labels: {
+                    show: true,
+                    name: {
+                        show: true,
+                        fontSize: '16px',
+                        fontWeight: 600
+                    },
+                    value: {
+                        show: true,
+                        fontSize: '24px',
+                        fontWeight: 700
+                    },
+                    total: {
+                        show: true,
+                        label: 'Totale',
+                        fontSize: '16px',
+                        fontWeight: 600
+                    }
+                }
+            }
+        }
+    },
+    dataLabels: {
+        enabled: false
+    },
+    theme: {
+        mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+    }
+};
+
+const chartTwo = new ApexCharts(document.querySelector("#chartTwo"), chartTwoOptions);
+chartTwo.render();
+
+// Chart Three - Conversion Funnel (Stacked Bar Chart)
+const chartThreeOptions = {
+    series: [{
+        name: 'Completate',
+        data: [44, 55, 41, 67, 22, 43]
+    }, {
+        name: 'Abbandonate',
+        data: [13, 23, 20, 8, 13, 27]
+    }],
+    chart: {
+        type: 'bar',
+        height: 350,
+        stacked: true,
+        toolbar: { show: false },
+        fontFamily: 'Outfit, sans-serif'
+    },
+    colors: ['#10B981', '#EF4444'],
+    plotOptions: {
+        bar: {
+            horizontal: false,
+            borderRadius: 4,
+            columnWidth: '55%'
+        }
+    },
+    xaxis: {
+        categories: ['Contatto', 'Qualifica', 'Proposta', 'Negoziazione', 'Chiusura', 'Post-vendita']
+    },
+    legend: {
+        position: 'top',
+        horizontalAlign: 'left',
+        fontSize: '14px'
+    },
+    fill: {
+        opacity: 1
+    },
+    dataLabels: {
+        enabled: false
+    },
+    grid: {
+        borderColor: '#E5E7EB',
+        strokeDashArray: 4
+    },
+    theme: {
+        mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+    }
+};
+
+const chartThree = new ApexCharts(document.querySelector("#chartThree"), chartThreeOptions);
+chartThree.render();
+
+// Chart Four - Performance Metrics (Multi-line Chart)
+const chartFourOptions = {
+    series: [{
+        name: 'Tempo Risposta',
+        data: [31, 40, 28, 51, 42, 109, 100]
+    }, {
+        name: 'Soddisfazione',
+        data: [11, 32, 45, 32, 34, 52, 41]
+    }, {
+        name: 'Risoluzione',
+        data: [78, 76, 85, 101, 98, 87, 105]
+    }],
+    chart: {
+        height: 350,
+        type: 'line',
+        toolbar: { show: false },
+        zoom: { enabled: false },
+        fontFamily: 'Outfit, sans-serif'
+    },
+    colors: ['#3B82F6', '#10B981', '#F59E0B'],
+    dataLabels: {
+        enabled: false
+    },
+    stroke: {
+        curve: 'smooth',
+        width: 3
+    },
+    grid: {
+        borderColor: '#E5E7EB',
+        strokeDashArray: 4
+    },
+    markers: {
+        size: 0,
+        hover: {
+            size: 7
+        }
+    },
+    xaxis: {
+        categories: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
+    },
+    yaxis: {
+        title: {
+            text: 'Score'
+        }
+    },
+    legend: {
+        position: 'top',
+        horizontalAlign: 'left',
+        fontSize: '14px'
+    },
+    theme: {
+        mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+    }
+};
+
+const chartFour = new ApexCharts(document.querySelector("#chartFour"), chartFourOptions);
+chartFour.render();
+</script>
+{% endblock %}

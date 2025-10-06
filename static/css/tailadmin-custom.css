@@ -1,0 +1,271 @@
+/* TailAdmin Custom Styles */
+
+/* Menu Item Base */
+.menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+}
+
+/* Menu Item Active State */
+.menu-item-active {
+    background-color: #ecf3ff; /* brand-50 */
+    color: #465fff; /* brand-500 */
+}
+
+.dark .menu-item-active {
+    background-color: rgba(70, 95, 255, 0.12);
+    color: #7592ff; /* brand-400 */
+}
+
+/* Menu Item Inactive State */
+.menu-item-inactive {
+    color: #344054; /* gray-700 */
+}
+
+.menu-item-inactive:hover {
+    background-color: #f2f4f7; /* gray-100 */
+    color: #101828; /* gray-900 */
+}
+
+.dark .menu-item-inactive {
+    color: #d0d5dd; /* gray-300 */
+}
+
+.dark .menu-item-inactive:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Menu Item Icon Active */
+.menu-item-icon-active {
+    color: #465fff; /* brand-500 */
+}
+
+.dark .menu-item-icon-active {
+    color: #7592ff; /* brand-400 */
+}
+
+/* Menu Item Icon Inactive */
+.menu-item-icon-inactive {
+    color: #667085; /* gray-500 */
+}
+
+.group:hover .menu-item-icon-inactive {
+    color: #344054; /* gray-700 */
+}
+
+.dark .menu-item-icon-inactive {
+    color: #667085; /* gray-500 */
+}
+
+.dark .group:hover .menu-item-icon-inactive {
+    color: #d0d5dd; /* gray-300 */
+}
+
+/* Menu Item Arrow */
+.menu-item-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0.625rem;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+/* Menu Item Arrow Active */
+.menu-item-arrow-active {
+    transform: translateY(-50%) rotate(180deg);
+    stroke: #465fff; /* brand-500 */
+}
+
+.dark .menu-item-arrow-active {
+    stroke: #7592ff; /* brand-400 */
+}
+
+/* Menu Item Arrow Inactive */
+.menu-item-arrow-inactive {
+    stroke: #667085; /* gray-500 */
+}
+
+.group:hover .menu-item-arrow-inactive {
+    stroke: #344054; /* gray-700 */
+}
+
+.dark .menu-item-arrow-inactive {
+    stroke: #667085; /* gray-500 */
+}
+
+.dark .group:hover .menu-item-arrow-inactive {
+    stroke: #d0d5dd; /* gray-300 */
+}
+
+/* Menu Item Text */
+.menu-item-text {
+    display: inline;
+}
+
+/* Menu Dropdown */
+.menu-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    padding-left: 2.25rem;
+}
+
+/* Menu Dropdown Item */
+.menu-dropdown-item {
+    display: block;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+}
+
+/* Menu Dropdown Item Active */
+.menu-dropdown-item-active {
+    color: #465fff; /* brand-500 */
+}
+
+.dark .menu-dropdown-item-active {
+    color: #7592ff; /* brand-400 */
+}
+
+/* Menu Dropdown Item Inactive */
+.menu-dropdown-item-inactive {
+    color: #667085; /* gray-500 */
+}
+
+.menu-dropdown-item-inactive:hover {
+    color: #344054; /* gray-700 */
+}
+
+.dark .menu-dropdown-item-inactive {
+    color: #98a2b3; /* gray-400 */
+}
+
+.dark .menu-dropdown-item-inactive:hover {
+    color: #d0d5dd; /* gray-300 */
+}
+
+/* Sidebar Specific */
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 3px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.dark .sidebar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* No Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Z-Index Utilities */
+.z-9999 {
+    z-index: 9999;
+}
+
+.z-9998 {
+    z-index: 9998;
+}
+
+.z-99999 {
+    z-index: 99999;
+}
+
+.z-999 {
+    z-index: 999;
+}
+
+.z-999999 {
+    z-index: 999999;
+}
+
+/* Brand Colors */
+:root {
+    --color-brand-25: #f2f7ff;
+    --color-brand-50: #ecf3ff;
+    --color-brand-100: #dde9ff;
+    --color-brand-200: #c2d6ff;
+    --color-brand-300: #9cb9ff;
+    --color-brand-400: #7592ff;
+    --color-brand-500: #465fff;
+    --color-brand-600: #3641f5;
+    --color-brand-700: #2a31d8;
+    --color-brand-800: #252dae;
+    --color-brand-900: #262e89;
+    --color-brand-950: #161950;
+}
+
+/* Additional TailAdmin Utilities */
+.sidebar-header {
+    flex-shrink: 0;
+}
+
+.menu-group-title {
+    display: inline;
+}
+
+.menu-group-icon {
+    display: none;
+}
+
+/* Animation for sidebar toggle */
+.sidebar {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Content area background */
+body {
+    background-color: #fcfcfd; /* gray-25 */
+}
+
+.dark body {
+    background-color: #101828; /* gray-900 */
+}
+
+/* Main content background */
+main {
+    background-color: #fcfcfd; /* gray-25 */
+}
+
+.dark main {
+    background-color: #101828; /* gray-900 */
+}
